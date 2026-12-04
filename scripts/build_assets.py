@@ -38,22 +38,18 @@ def lab(x, y, s, fill=MUTED, anchor="start"):
 
 # ------------------------------------------------------------------ hero
 def hero():
-    b = lab(L, 52, "PROFILE") + lab(R, 52, "2026", anchor="end") + hr(72)
-    b += t(L - 6, 214, "PRITAM", size=150, weight=900, ls=-5)
-    b += (f'<text class="s" x="{L-6}" y="346" font-size="150" font-weight="900" letter-spacing="-5" fill="{TXT}">LASKAR'
-          f'<tspan fill="{RED}">.</tspan></text>')
-    facts = [("ROLE", "Data Operations Specialist"), ("AT", "Crimson Education"), ("BASE", "Remote, Shanghai")]
-    for i, (k, v) in enumerate(facts):
-        y = 130 + i * 74
-        b += hr(y - 28, 900, R) + lab(900, y, k, RED) + t(900, y + 28, v, size=22, weight=600)
-    b += hr(386)
+    b = t(L - 4, 150, "PRITAM LASKAR", size=112, weight=900, ls=-4)
+    b += f'<rect x="{L+3}" y="168" width="22" height="22" fill="{RED}" opacity="0"/>'
+    b += (f'<text class="m" x="{L}" y="196" font-size="17" fill="{MUTED}" letter-spacing="2">'
+          f'DATA OPERATIONS SPECIALIST <tspan fill="{RED}">/</tspan> CRIMSON EDUCATION <tspan fill="{RED}">/</tspan> REMOTE, SHANGHAI</text>')
+    b += hr(226)
     tags = ["Humans decide. Machines do the doing.", "Automate the boring. Keep the judgement calls.",
             "If you can't follow it, you can't trust it."]
-    for i, s in enumerate(tags):
+    for i, s_ in enumerate(tags):
         cls = ["tag", "tag d2", "tag d3"][i]
-        b += (f'<text class="m {cls}" x="{L}" y="430" font-size="22" fill="{TXT}"><tspan fill="{RED}">&gt; </tspan>{esc(s)}'
+        b += (f'<text class="m {cls}" x="{L}" y="268" font-size="20" fill="{TXT}"><tspan fill="{RED}">&gt; </tspan>{esc(s_)}'
               f'<tspan class="cur" fill="{RED}">_</tspan></text>')
-    return svg(470, b)
+    return svg(300, b)
 
 
 # ------------------------------------------------------------------ stats
@@ -65,37 +61,35 @@ def stats_template():
     for i, (v, l) in enumerate(tiles):
         x = L + i * cw
         if i:
-            b += f'<rect x="{x-1}" y="30" width="1" height="110" fill="{RULE}"/>'
+            b += f'<rect x="{x-1}" y="24" width="1" height="82" fill="{RULE}"/>'
         px = x + (28 if i else 0)
-        b += f'<rect x="{px}" y="34" width="28" height="4" fill="{RED}"/>'
-        b += t(px, 104, v, size=64, weight=800, ls=-2) + t(px, 132, l, "m", 12, MUTED, 600, ls=2)
-    return svg(176, b + hr(175))
+        b += t(px, 74, v, size=48, weight=800, ls=-1.5) + t(px, 98, l, "m", 12, MUTED, 600, ls=2)
+        b += f'<rect x="{px}" y="26" width="20" height="3" fill="{RED}"/>'
+    return svg(130, b + hr(129))
 
 
 # ------------------------------------------------------------------ section heading
 def heading(n, title):
-    b = hr(0) + t(L, 78, n, "m", 18, RED, 700, ls=2)
-    b += t(L + 64, 82, title.upper(), size=46, weight=800, ls=-1)
-    return svg(120, b)
+    b = hr(0) + t(L, 56, n, "m", 16, RED, 700, ls=2) + t(L + 48, 60, title.upper(), size=30, weight=800, ls=-0.5)
+    return svg(84, b)
 
 
 # ------------------------------------------------------------------ about
 def about():
-    b = lab(L, 64, "WHO") + lab(720, 64, "PHILOSOPHY")
+    b = ""
     lines = textwrap.wrap("3+ years automating real operations, from a YC-backed startup to one of "
-                          "Ireland's biggest retailers. Now building the data engine behind Crimson Education.", 40)
+                          "Ireland's biggest retailers. Now building the data engine behind Crimson Education.", 44)
     for i, ln in enumerate(lines):
-        b += t(L, 120 + i * 44, ln, size=31, weight=600, ls=-0.5)
-    for i, s in enumerate(["Humans decide. Machines do the doing.",
-                           "Automate the boring. Keep the judgement calls.",
-                           "Nothing goes to production without a human saying yes."]):
-        y = 112 + i * 56
-        b += t(720, y, f"0{i+1}", "m", 14, RED, 700) + t(762, y + 1, s, size=17, weight=500)
-        b += hr(y + 22, 720, R)
-    return svg(340, b + hr(339))
+        b += t(L, 40 + i * 34, ln, size=23, weight=600)
+    for i, s_ in enumerate(["Humans decide. Machines do the doing.",
+                            "Automate the boring. Keep the judgement calls.",
+                            "Nothing goes to production without a human saying yes."]):
+        y = 36 + i * 38
+        b += t(720, y, f"0{i+1}", "m", 13, RED, 700) + t(756, y, s_, size=16, weight=500)
+    return svg(40 + len(lines) * 34 + 20, b)
 
 
-# ------------------------------------------------------------------ projects
+# ------------------------------------------------------------------ projects (tile grid)
 PROJECTS = [
     ("01", "Deadline Monitor", "Weekly check of college application deadlines against CrimsonApp and official websites.",
      ["Idempotent diff keys", "Pre-write staleness check", "Read-back verification", "Undo logs", "Tiered archiving"]),
@@ -108,31 +102,53 @@ PROJECTS = [
     ("04", "UMatch Database", "Interactive university and course database for UMatch Global, with partner data and secure counsellor access.",
      ["Server-verified Google auth", "Auto-sync deploys", "Snapshot hash detection",
       "Multi-model validation", "Video & image scraping"]),
-    ("05", "Crimson Database", "One searchable home for universities, summer programs, competitions, majors and deadlines. Explorer, deadline calendar and global search.",
+    ("05", "Crimson Database", "One searchable home for universities, summer programs, competitions, majors and deadlines.",
      ["Read-only by design", "Live data, 15-min cache", "Snapshot fallback", "Server-side keys only", "One shared transform"]),
 ]
+FS, TH = 13, 28
+
+
+def tags(items, x0, y0, maxw):
+    out, x, y = "", x0, y0
+    for it in items:
+        w = round(len(it) * FS * 0.6 + 22)
+        if x + w > x0 + maxw and x > x0:
+            x, y = x0, y + TH + 8
+        out += (f'<rect x="{x}.5" y="{y}.5" width="{w}" height="{TH}" fill="none" stroke="#3b3b40"/>'
+                f'<text class="m" x="{x+w/2}" y="{y+TH/2+4.5}" font-size="{FS}" fill="{TXT}" text-anchor="middle">{esc(it)}</text>')
+        x += w + 8
+    return out, y + TH
+
+
+def tile(x, y, w, h, p):
+    n, title, desc, logic = p
+    b = f'<rect x="{x}.5" y="{y}.5" width="{w}" height="{h}" fill="none" stroke="{RULE}"/>'
+    b += f'<rect x="{x}" y="{y}" width="{w+1}" height="3" fill="{RED}"/>'
+    b += t(x + 22, y + 40, n, "m", 13, RED, 700, ls=2)
+    if n == "05":
+        b += f'<rect x="{x+w-72}" y="{y+24}" width="50" height="18" fill="{RED}"/>' + t(x + w - 47, y + 37, "LATEST", "m", 10, BG, 800, "middle", 2)
+    b += t(x + 22, y + 74, title, size=24, weight=800, ls=-0.5)
+    cy = y + 100
+    for ln in textwrap.wrap(desc, int((w - 44) / 7.6)):
+        b += t(x + 22, cy, ln, size=14, fill=MUTED); cy += 20
+    b += lab(x + 22, cy + 22, "LOGIC", RED)
+    s_, end = tags(logic, x + 22, cy + 36, w - 44)
+    return b + s_, end - y + 22
 
 
 def projects():
-    b, y = "", 0
-    for n, title, desc, logic in PROJECTS:
-        d = textwrap.wrap(desc, 46)
-        h = max(104 + len(d) * 26, 86 + len(logic) * 32) + 24
-        b += hr(y)
-        b += t(L, y + 66, n, "m", 18, RED, 700, ls=2)
-        if n == "05":
-            b += f'<rect x="{L+140}" y="{y+14}" width="64" height="20" fill="{RED}"/>' + t(L + 172, y + 28, "LATEST", "m", 12, BG, 800, "middle", 2)
-        b += t(L + 140, y + 70, title, size=34, weight=800, ls=-1)
-        for i, ln in enumerate(d):
-            b += t(L + 140, y + 106 + i * 26, ln, size=17, fill=MUTED)
-        b += lab(760, y + 44, "LOGIC", RED)
-        for i, s in enumerate(logic):
-            b += t(760, y + 84 + i * 32, "+", "m", 17, RED, 700) + t(784, y + 84 + i * 32, s, "m", 17, TXT)
-        y += h
-    return svg(y, b + hr(y - 1))
+    gap, y, b = 20, 0, ""
+    for row, cols in [(PROJECTS[:3], 3), (PROJECTS[3:], 2)]:
+        w = int((R - L - gap * (cols - 1)) / cols)
+        hs = [tile(0, 0, w, 0, p)[1] for p in row]
+        h = max(hs)
+        for i, p in enumerate(row):
+            b += tile(L + i * (w + gap), y, w, h, p)[0]
+        y += h + gap
+    return svg(y - gap + 1, b)
 
 
-# ------------------------------------------------------------------ stack
+# ------------------------------------------------------------------ stack (2-col table)
 STACK = [
     ("AI & AUTOMATION", ["Claude Code", "OpenAI", "Gemini", "Codex", "Cursor", "n8n", "Make", "Zapier", "Replit", "Lovable"]),
     ("LANGUAGES & WEB", ["Python", "TypeScript", "JavaScript", "React", "Node.js", "HTML", "CSS"]),
@@ -143,45 +159,51 @@ STACK = [
 ]
 
 
+def wrap_items(items, maxw, cw=10.2, sep=34):
+    lines, cur, w = [], [], 0
+    for it in items:
+        iw = len(it) * cw + sep
+        if cur and w + iw > maxw:
+            lines.append(cur); cur, w = [], 0
+        cur.append(it); w += iw
+    return lines + [cur]
+
+
 def stack():
-    b, y, x0, maxw = "", 0, 380, R - 380
-    for cat, items in STACK:
-        lines, cur, w = [], [], 0
-        for it in items:
-            iw = len(it) * 13.4 + 40
-            if cur and w + iw > maxw:
-                lines.append(cur); cur, w = [], 0
-            cur.append(it); w += iw
-        lines.append(cur)
-        h = 40 + len(lines) * 40 + 20
-        b += hr(y) + lab(L, y + 52, cat, RED)
-        for i, ln in enumerate(lines):
-            parts = f'<tspan fill="{MUTED}">  /  </tspan>'.join(esc(s) for s in ln)
-            tail = f'<tspan fill="{MUTED}">  /</tspan>' if i < len(lines) - 1 else ""
-            b += f'<text class="s" x="{x0}" y="{y+54+i*40}" font-size="25" font-weight="600" fill="{TXT}" letter-spacing="-0.3">{parts}{tail}</text>'
+    colw, b, y = 560, "", 0
+    for r in range(3):
+        cells = STACK[r * 2:(r + 1) * 2]
+        wr = [wrap_items(it, colw) for _, it in cells]
+        h = 44 + max(len(x) for x in wr) * 28 + 16
+        b += hr(y)
+        for c, ((cat, _), lines) in enumerate(zip(cells, wr)):
+            x = L + c * 600
+            b += lab(x, y + 34, cat, RED)
+            for i, ln in enumerate(lines):
+                sep = f'<tspan fill="{MUTED}">  /  </tspan>'
+                tail = f'<tspan fill="{MUTED}"> /</tspan>' if i < len(lines) - 1 else ""
+                b += (f'<text class="s" x="{x}" y="{y+64+i*28}" font-size="18" font-weight="600" fill="{TXT}">'
+                      f'{sep.join(esc(v) for v in ln)}{tail}</text>')
         y += h
     return svg(y, b + hr(y - 1))
 
 
 # ------------------------------------------------------------------ experience
 EXP = [
-    ("JUL 2026 - NOW", "Data Operations Specialist", "Crimson Education  /  Remote, Shanghai"),
-    ("JAN 2025 - JUL 2026", "Founder's Office, Data Operations", "Weekday (YC W21)  /  Remote, San Francisco"),
-    ("DEC 2023 - DEC 2024", "Tech Support Specialist", "Tesco Ireland  /  Dublin"),
-    ("SEP 2023 - NOV 2023", "Business Operations Specialist", "Centra  /  Dublin"),
-    ("JUN 2020 - FEB 2021", "Project Support, Data & Digital Strategy", "United Nations Volunteers  /  Remote, Yaounde"),
+    ("JUL 2026 - NOW", "Data Operations Specialist", "Crimson Education, Remote Shanghai"),
+    ("JAN 2025 - JUL 2026", "Founder's Office, Data Operations", "Weekday (YC W21), Remote San Francisco"),
+    ("DEC 2023 - DEC 2024", "Tech Support Specialist", "Tesco Ireland, Dublin"),
+    ("SEP 2023 - NOV 2023", "Business Operations Specialist", "Centra, Dublin"),
+    ("JUN 2020 - FEB 2021", "Project Support, Data & Digital Strategy", "United Nations Volunteers, Remote Yaounde"),
 ]
 
 
 def experience():
     b, y = "", 0
     for i, (d, role, org) in enumerate(EXP):
-        b += hr(y)
-        b += t(L, y + 58, d, "m", 15, RED if i == 0 else MUTED, 600, ls=1)
-        b += t(380, y + 52, role, size=30, weight=800, ls=-0.5) + t(380, y + 82, org, "m", 16, MUTED)
-        if i == 0:
-            b += f'<rect x="{R-62}" y="{y+36}" width="62" height="24" fill="{RED}"/>' + t(R - 31, y + 53, "NOW", "m", 13, BG, 800, "middle", 3)
-        y += 108
+        b += hr(y) + t(L, y + 40, d, "m", 13, RED if i == 0 else MUTED, 600, ls=1)
+        b += t(300, y + 40, role, size=20, weight=700) + t(R, y + 40, org, "m", 13, MUTED, anchor="end")
+        y += 62
     return svg(y, b + hr(y - 1))
 
 
@@ -196,23 +218,15 @@ def education():
     for i, (k, deg, sc, yr) in enumerate(EDU):
         x = L + i * 400
         if i:
-            b += f'<rect x="{x-28}" y="30" width="1" height="250" fill="{RULE}"/>'
-        b += lab(x, 62, k, RED) + t(x, 112, deg, size=31, weight=800, ls=-0.5) + t(x, 142, sc, size=16, fill=MUTED)
-        b += (f'<text class="s" x="{x-4}" y="262" font-size="112" font-weight="900" fill="none" stroke="{TXT}" '
-              f'stroke-width="1.5" letter-spacing="-3">{yr}</text>')
-    return svg(310, b + hr(309))
-
-
-def footer():
-    b = t(L, 52, "Nothing goes to production without a human saying yes.", "m", 15, MUTED)
-    b += f'<rect x="{R-14}" y="39" width="14" height="14" fill="{RED}"/>'
-    return svg(100, b)
+            b += f'<rect x="{x-28}" y="24" width="1" height="118" fill="{RULE}"/>'
+        b += lab(x, 46, k, RED) + t(x, 82, deg, size=24, weight=800, ls=-0.5) + t(x, 106, sc, size=14, fill=MUTED)
+        b += t(x + 340, 126, yr, "m", 26, TXT, 300, "end")
+    return svg(160, b + hr(159))
 
 
 if __name__ == "__main__":
     files = {"hero.svg": hero(), "about.svg": about(), "projects.svg": projects(), "stack.svg": stack(),
-             "experience.svg": experience(), "education.svg": education(), "footer.svg": footer(),
-             "stats-template.svg": stats_template()}
+             "experience.svg": experience(), "education.svg": education(), "stats-template.svg": stats_template()}
     for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
         files["sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
     for n, c in files.items():

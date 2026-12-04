@@ -20,5 +20,3 @@
 
 <img src="assets/sec-education.svg" width="100%" alt="Education" />
 <img src="assets/education.svg" width="100%" alt="Education: Master's in Information Systems at University College Dublin, PG Certificate in Data Analytics at AIMA, Bachelor's in Business at Manipal University Jaipur" />
-
-<img src="assets/footer.svg" width="100%" alt="Nothing goes to production without a human saying yes." />
