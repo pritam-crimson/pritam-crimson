@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg?v=3" width="100%" alt="Pritam Laskar, Data Operations Specialist at Crimson Education" />
 
-<img src="assets/stats.svg?v=202-468" width="100%" alt="Stats" />
+<img src="assets/stats.svg?v=218-484" width="100%" alt="Stats" />
 
 </div>
 
