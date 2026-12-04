@@ -59,7 +59,7 @@ def hero():
 # ------------------------------------------------------------------ stats
 def stats_template():
     tiles = [("3+", "YEARS AUTOMATING OPS"), ("5", "SYSTEMS IN PRODUCTION"),
-             ("{{MONTH}}", "CONTRIBUTIONS THIS MONTH"), ("{{TOTAL}}", "TOTAL CONTRIBUTIONS")]
+             ("{{MONTH}}", "CONTRIBUTIONS / MONTH"), ("{{TOTAL}}", "CONTRIBUTIONS / TOTAL")]
     b = hr(0)
     cw = (R - L) / 4
     for i, (v, l) in enumerate(tiles):
