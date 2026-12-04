@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="56" viewBox="0 0 1280 56"><defs><style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.s{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.pulse{animation:p 1.8s infinite}@keyframes p{50%{opacity:.2}}
+</style><linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14171d"/><stop offset="1" stop-color="#0e1014"/></linearGradient><radialGradient id="glow" cx="100%" cy="0%" r="70%"><stop offset="0" stop-color="#e11d2e" stop-opacity=".18"/><stop offset="1" stop-color="#e11d2e" stop-opacity="0"/></radialGradient></defs><rect x="20" y="22" width="12" height="12" fill="#e11d2e"/><text class="m" x="46" y="34" font-size="20" font-weight="700" fill="#f2f4f7" letter-spacing="5">HERE AT CRIMSON</text><rect x="301" y="28" width="959" height="1" fill="#23272f"/></svg>
