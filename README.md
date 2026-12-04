@@ -10,7 +10,7 @@
 <img src="assets/about.svg?v=3" width="100%" alt="Pritam, data operations specialist. 3+ years automating real operations, from a YC-backed startup to one of Ireland's biggest retailers. Now building the data engine behind Crimson Education. Philosophy: humans decide, machines do the doing; automate the boring, keep the judgement calls; nothing goes to production without a human saying yes." />
 
 <img src="assets/sec-here-at-crimson.svg?v=3" width="100%" alt="Here at Crimson" />
-<img src="assets/projects.svg?v=3" width="100%" alt="Five systems built at Crimson: Deadline Monitor, Test Score Monitor, Summer Program Monitor, UMatch Database and Crimson Database, each with the logic that keeps it trustworthy" />
+<img src="assets/projects.svg?v=4" width="100%" alt="Five systems built at Crimson: Deadline Monitor, Test Score Monitor, Summer Program Monitor, UMatch Database and Crimson Database, each with the logic that keeps it trustworthy" />
 
 <img src="assets/sec-tech-stack.svg?v=3" width="100%" alt="Tech Stack" />
 <img src="assets/stack.svg?v=3" width="100%" alt="Tech stack: AI and automation, languages and web, backend and pipelines, data, CMS and commerce, design and media" />

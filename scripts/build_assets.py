@@ -89,37 +89,52 @@ def about():
     return svg(40 + len(lines) * 34 + 20, b)
 
 
-# ------------------------------------------------------------------ projects (paragraph tiles)
+# ------------------------------------------------------------------ projects (title + tags)
 PROJECTS = [
-    ("01", "Deadline Monitor",
-     "Weekly check of college application deadlines against CrimsonApp and official websites. Every change carries an idempotent diff key, is re-checked for staleness just before it is written, and is read back to verify. Undo logs make each write reversible, and old data is archived in tiers."),
-    ("02", "Test Score Monitor",
-     "Weekly SAT/ACT policy check where AI reads the facts and fixed rules decide. Changes are caught by hashing, facts are extracted with supporting quotes, and a 2-of-3 majority vote feeds a deterministic decision table. Entities are matched by ID, and models are benchmarked against each other."),
-    ("03", "Summer Program Monitor",
-     "Daily check for 2027 updates of summer programs. Findings are routed by confidence tier, and safe ones are applied automatically with a way to revert. Runs resume from checkpoints, every claim is verified against a quote, and fetching falls back through tiers."),
-    ("04", "UMatch Database",
-     "Interactive university and course database for UMatch Global, with partner data and secure counsellor access. Google sign-in is verified on the server, deploys sync automatically, and changes are spotted by snapshot hash. Data is validated across multiple models and enriched with scraped videos and images."),
-    ("05", "Crimson Database",
-     "One searchable home for universities, summer programs, competitions, majors and deadlines. It is read-only by design: live data on a 15-minute cache, a snapshot fallback, keys kept on the server, and every source run through one shared transform."),
+    ("01", "Deadline Monitor", "LOGIC",
+     ["Idempotent diff keys", "Pre-write staleness check", "Read-back verification", "Undo logs", "Tiered archiving"]),
+    ("02", "Test Score Monitor", "LOGIC",
+     ["Hash-based change detection", "Deterministic decision table", "2-of-3 majority vote",
+      "Quote-grounded extraction", "ID-based entity matching", "Model benchmarking"]),
+    ("03", "Summer Program Monitor", "LOGIC",
+     ["Confidence-tiered routing", "Auto-apply with revert", "Resumable checkpoints",
+      "Quote-grounded verification", "Tiered fetch fallback"]),
+    ("04", "UMatch Database", "TECH",
+     ["JavaScript", "Node.js", "HTML", "CSS", "SQLite", "Python", "Scrapling", "Gemini", "OpenAI",
+      "Tavily", "Replit", "Google Auth", "GitHub", "Claude Code"]),
+    ("05", "Crimson Database", "TECH",
+     ["React", "Vite", "TypeScript", "D3", "Node.js", "Algolia", "Contentful", "Replit"]),
 ]
+FS, TH = 13, 28
+
+
+def tags(items, x0, y0, maxw, red):
+    out, x, y = "", x0, y0
+    for it in items:
+        w = round(len(it) * FS * 0.6 + 22)
+        if x + w > x0 + maxw and x > x0:
+            x, y = x0, y + TH + 8
+        out += (f'<rect x="{x}.5" y="{y}.5" width="{w}" height="{TH}" fill="none" stroke="{"#6b2a2a" if red else "#3b3b40"}"/>'
+                f'<text class="m" x="{x+w/2}" y="{y+TH/2+4.5}" font-size="{FS}" fill="{TXT}" text-anchor="middle">{esc(it)}</text>')
+        x += w + 8
+    return out, y + TH
 
 
 def tile(x, y, w, h, p):
-    n, title, para = p
+    n, title, kind, items = p
+    red = kind == "LOGIC"
     b = f'<rect x="{x}.5" y="{y}.5" width="{w}" height="{h}" fill="none" stroke="{RULE}"/>'
     b += f'<rect x="{x}" y="{y}" width="{w+1}" height="3" fill="{RED}"/>'
-    b += t(x + 28, y + 46, n, "m", 13, RED, 700, ls=2)
-    b += t(x + 28, y + 84, title, size=28, weight=800, ls=-0.5)
-    cy = y + 118
-    lines = textwrap.wrap(para, int((w - 56) / 8.4))
-    for ln in lines:
-        b += t(x + 28, cy, ln, size=16, fill="#b9b9bf"); cy += 26
-    return b, cy - y + 14
+    b += t(x + 22, y + 40, n, "m", 13, RED, 700, ls=2)
+    b += t(x + 22, y + 74, title, size=24, weight=800, ls=-0.5)
+    b += lab(x + 22, y + 108, kind, RED if red else MUTED)
+    s_, end = tags(items, x + 22, y + 122, w - 44, red)
+    return b + s_, end - y + 22
 
 
 def projects():
     gap, y, b = 20, 0, ""
-    for row, cols in [(PROJECTS[:2], 2), (PROJECTS[2:4], 2), (PROJECTS[4:], 1)]:
+    for row, cols in [(PROJECTS[:3], 3), (PROJECTS[3:], 2)]:
         w = int((R - L - gap * (cols - 1)) / cols)
         h = max(tile(0, 0, w, 0, p)[1] for p in row)
         for i, p in enumerate(row):
