@@ -220,7 +220,7 @@ def education():
 
 
 if __name__ == "__main__":
-    files = {"hero.svg": hero(), "about.svg": about(), "projects.svg": projects(), "stack.svg": stack(),
+    files = {"hero.svg": hero(), "about.svg": about(), "work.svg": projects(), "stack.svg": stack(),
              "experience.svg": experience(), "education.svg": education(), "stats-template.svg": stats_template()}
     for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
         files["sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
