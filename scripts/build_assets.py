@@ -87,9 +87,9 @@ def hero():
     return svg(H, b, defs)
 
 
-# ------------------------------------------------------------------ stats
+# ------------------------------------------------------------------ stats (template; numbers filled in by scripts/update_stats.py)
 def stats():
-    tiles = [("3+", "YEARS AUTOMATING OPS"), ("5", "SYSTEMS IN PRODUCTION"), ("UCD", "SCHOLARSHIP RECIPIENT")]
+    tiles = [("3+", "YEARS DATA & AUTOMATION OPS"), ("{{MONTH}}", "CONTRIBUTIONS / MONTH"), ("{{TOTAL}}", "CONTRIBUTIONS / TOTAL")]
     b = hr(0)
     cw = (R - L) / 3
     for i, (v, l) in enumerate(tiles):
@@ -128,62 +128,44 @@ def about():
 
 # ------------------------------------------------------------------ projects
 PROJECTS = [
-    ("01", "Deadline Monitor", "LOGIC",
-     ["Idempotent diff keys", "Pre-write staleness check", "Read-back verification", "Undo logs", "Tiered archiving"]),
-    ("02", "Test Score Monitor", "LOGIC",
-     ["Hash-based change detection", "Deterministic decision table", "2-of-3 majority vote",
-      "Quote-grounded extraction", "ID-based entity matching", "Model benchmarking"]),
-    ("03", "Summer Program Monitor", "LOGIC",
-     ["Confidence-tiered routing", "Auto-apply with revert", "Resumable checkpoints",
-      "Quote-grounded verification", "Tiered fetch fallback"]),
-    ("04", "UMatch Database", "TECH",
-     ["JavaScript", "Node.js", "HTML", "CSS", "SQLite", "Python", "Scrapling", "Gemini", "OpenAI",
-      "Tavily", "Replit", "Google Auth", "GitHub", "Claude Code"]),
-    ("05", "Crimson Database", "TECH",
-     ["React", "Vite", "TypeScript", "D3", "Node.js", "Algolia", "Contentful", "Replit"]),
+    ("01", "Crimson Unified Database", "One database for summer programs, competitions, colleges and majors."),
+    ("02", "UMatch Database", "University and course database for UMatch Global, with partner data and counsellor access."),
+    ("03", "Summer Program Monitoring", "Daily check for 2027 summer program updates, review-only."),
+    ("04", "Deadline Monitoring", "Weekly check of college application deadlines against official sites."),
+    ("05", "Test Score Monitoring", "Weekly SAT/ACT policy check. AI reads the facts, fixed rules decide."),
+    ("06", "Ranking Monitor", "Weekly sync of US university data with US News rankings."),
+    ("07", "US Statistics Monitor", "Monthly check of US universities' At a Glance stats."),
 ]
-FS, TH = 13, 28
 
 
-def tags(items, x0, y0, maxw, red):
-    out, x, y = "", x0, y0
-    for it in items:
-        w = round(len(it) * FS * 0.6 + 22)
-        if x + w > x0 + maxw and x > x0:
-            x, y = x0, y + TH + 8
-        out += (f'<rect x="{x}.5" y="{y}.5" width="{w}" height="{TH}" fill="none" stroke="{"#7a2230" if red else "#46262d"}"/>'
-                f'<text class="m" x="{x+w/2}" y="{y+TH/2+4.5}" font-size="{FS}" fill="{TXT}" text-anchor="middle">{esc(it)}</text>')
-        x += w + 8
-    return out, y + TH
-
-
-def tile(x, y, w, h, p):
-    n, title, kind, items = p
-    red = kind == "LOGIC"
+def tile(x, y, w, h, p, ts):
+    n, title, desc = p
     b = f'<rect x="{x}.5" y="{y}.5" width="{w}" height="{h}" fill="none" stroke="{RULE}"/>'
     b += f'<rect x="{x}" y="{y}" width="{w+1}" height="3" fill="{RED}"/>'
     b += t(x + 22, y + 40, n, "m", 13, RED, 700, ls=2)
-    b += t(x + 22, y + 74, title, size=24, weight=800, ls=-0.5)
-    b += lab(x + 22, y + 108, kind, RED if red else MUTED)
-    s_, end = tags(items, x + 22, y + 122, w - 44, red)
-    return b + s_, end - y + 22
+    b += t(x + 22, y + 72, title, size=ts, weight=800, ls=-0.5)
+    cy = y + 98
+    for ln in textwrap.wrap(desc, int((w - 44) / 7.6)):
+        b += t(x + 22, cy, ln, size=14, fill=MUTED); cy += 21
+    return b, cy - y + 8
 
 
 def work():
     gap, y, b = 20, 0, ""
-    for row, cols in [(PROJECTS[:3], 3), (PROJECTS[3:], 2)]:
+    for row, cols, ts in [(PROJECTS[:3], 3, 22), (PROJECTS[3:], 4, 18)]:
         w = int((R - L - gap * (cols - 1)) / cols)
-        h = max(tile(0, 0, w, 0, p)[1] for p in row)
+        h = max(tile(0, 0, w, 0, p, ts)[1] for p in row)
         for i, p in enumerate(row):
-            b += tile(L + i * (w + gap), y, w, h, p)[0]
+            b += tile(L + i * (w + gap), y, w, h, p, ts)[0]
         y += h + gap
     return svg(y - gap + 1, b)
 
 
-# ------------------------------------------------------------------ stack
+# ------------------------------------------------------------------ stack (language donut + tools per category)
+LANGS = [("Python", 84.1, RED), ("TypeScript", 14.8, AMBER), ("JS / Shell / HTML", 1.1, "#6e5359")]
 STACK = [
     ("AI & AUTOMATION", ["Claude Code", "OpenAI", "Gemini", "Codex", "Cursor", "n8n", "Make", "Zapier", "Replit", "Lovable"]),
-    ("LANGUAGES & WEB", ["Python", "TypeScript", "JavaScript", "React", "Node.js", "HTML", "CSS"]),
+    ("LANGUAGES & WEB", ["Python", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML", "CSS"]),
     ("BACKEND & PIPELINES", ["FastAPI", "REST APIs", "Webhooks", "GitHub Actions", "Docker", "Git / GitHub", "Postman", "Google APIs", "Scrapling", "Tavily"]),
     ("DATA", ["SQL", "NoSQL", "SQLite", "Baserow", "Snowflake", "Databricks", "PySpark", "Airflow", "Supabase", "Airtable", "Power BI", "Tableau"]),
     ("CMS & COMMERCE", ["Contentful", "Algolia", "WordPress", "Shopify", "Salesforce", "HubSpot"]),
@@ -191,10 +173,25 @@ STACK = [
 ]
 
 
-def wrap_items(items, maxw, cw=10.2, sep=34):
+def donut(cx, cy, r=104, sw=34):
+    import math
+    C = 2 * math.pi * r
+    out, off = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RULE}" stroke-width="{sw}"/>', 0.0
+    for name, pct, col in LANGS:
+        seg = C * pct / 100
+        out += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="{sw}" '
+                f'stroke-dasharray="{max(seg-2,0.5):.1f} {C-max(seg-2,0.5):.1f}" stroke-dashoffset="{-off:.1f}" '
+                f'transform="rotate(-90 {cx} {cy})"/>')
+        off += seg
+    out += t(cx, cy + 12, f"{LANGS[0][1]:.0f}%", size=40, weight=800, anchor="middle", ls=-1)
+    out += t(cx, cy + 36, "PYTHON", "m", 12, MUTED, 600, "middle", 3)
+    return out
+
+
+def tools_lines(items, maxw=700, cw=7.9):
     lines, cur, w = [], [], 0
     for it in items:
-        iw = len(it) * cw + sep
+        iw = len(it) * cw + 26
         if cur and w + iw > maxw:
             lines.append(cur); cur, w = [], 0
         cur.append(it); w += iw
@@ -202,31 +199,35 @@ def wrap_items(items, maxw, cw=10.2, sep=34):
 
 
 def tech():
-    colw, b, y = 560, "", 0
-    for r in range(3):
-        cells = STACK[r * 2:(r + 1) * 2]
-        wr = [wrap_items(it, colw) for _, it in cells]
-        h = 44 + max(len(x) for x in wr) * 28 + 16
-        b += hr(y)
-        for c, ((cat, _), lines) in enumerate(zip(cells, wr)):
-            x = L + c * 600
-            b += lab(x, y + 34, cat, RED)
-            for i, ln in enumerate(lines):
-                sep = f'<tspan fill="{MUTED}">  /  </tspan>'
-                tail = f'<tspan fill="{MUTED}"> /</tspan>' if i < len(lines) - 1 else ""
-                b += (f'<text class="s" x="{x}" y="{y+64+i*28}" font-size="18" font-weight="600" fill="{TXT}">'
-                      f'{sep.join(esc(v) for v in ln)}{tail}</text>')
-        y += h
-    return svg(y, b + hr(y - 1))
+    rx, y, b = 520, 0, ""
+    for cat, items in STACK:
+        b += hr(y, rx, R)
+        b += lab(rx, y + 32, cat, RED)
+        b += f'<rect x="{rx+230}" y="{y+23}" width="{len(items)*36}" height="6" fill="{RED}"/>'
+        b += t(rx + 230 + len(items) * 36 + 12, y + 30, str(len(items)), "m", 13, MUTED, 600)
+        lines = tools_lines(items)
+        for i, ln in enumerate(lines):
+            sep = f'<tspan fill="{MUTED}">  /  </tspan>'
+            tail = f'<tspan fill="{MUTED}"> /</tspan>' if i < len(lines) - 1 else ""
+            b += (f'<text class="s" x="{rx}" y="{y+60+i*22}" font-size="15" font-weight="600" fill="{TXT}">'
+                  f'{sep.join(esc(v) for v in ln)}{tail}</text>')
+        y += 46 + len(lines) * 22 + 6
+    H = max(y, 430)
+    b += lab(L, 32, "CODE ACROSS MY REPOS", RED) + donut(L + 170, 190)
+    for i, (name, pct, col) in enumerate(LANGS):
+        ly = 340 + i * 28
+        b += f'<rect x="{L+40}" y="{ly-11}" width="12" height="12" fill="{col}"/>' + t(L + 64, ly, name, "m", 14, TXT) + t(L + 300, ly, f"{pct:.1f}%", "m", 14, MUTED, anchor="end")
+    b += hr(0, L, 460)
+    return svg(H, b + hr(H - 1))
 
 
 # ------------------------------------------------------------------ experience
 EXP = [
     ("JUL 2026 - NOW", "Data Operations Specialist", "Crimson Education, Remote Shanghai"),
-    ("JAN 2025 - JUL 2026", "Founder's Office, Data Operations", "Weekday (YC W21), Remote San Francisco"),
-    ("DEC 2023 - DEC 2024", "Tech Support Specialist", "Tesco Ireland, Dublin"),
-    ("SEP 2023 - NOV 2023", "Business Operations Specialist", "Centra, Dublin"),
-    ("JUN 2020 - FEB 2021", "Project Support, Data & Digital Strategy", "United Nations Volunteers, Remote Yaounde"),
+    ("JAN 2025 - JUN 2026", "Founder's Office", "Weekday (YC W21), Remote Bengaluru"),
+    ("DEC 2023 - DEC 2024", "Management Information System Engineer", "Tesco Ireland, Dublin"),
+    ("SEP 2023 - NOV 2023", "Reporting Analyst", "Centra, Dublin"),
+    ("JUN 2020 - FEB 2021", "Project Support - Data & Digital Strategy", "United Nations Volunteers, Remote Yaounde"),
 ]
 
 
@@ -257,7 +258,7 @@ def education():
 
 
 if __name__ == "__main__":
-    files = {"k-hero.svg": hero(), "k-stats.svg": stats(), "k-intro.svg": about(), "k-work.svg": work(),
+    files = {"k-hero.svg": hero(), "k-stats-template.svg": stats(), "k-intro.svg": about(), "k-work.svg": work(),
              "k-tech.svg": tech(), "k-experience.svg": experience(), "k-education.svg": education()}
     for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
         files["k-sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
