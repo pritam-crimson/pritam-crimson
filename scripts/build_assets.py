@@ -162,9 +162,9 @@ def work():
 
 
 # ------------------------------------------------------------------ stack (language donut + tools per category)
-LANGS = [("Python", 84.1, RED), ("TypeScript", 14.8, AMBER), ("JS / Shell / HTML", 1.1, "#6e5359")]
+COLORS = [RED, AMBER, HOT, "#ffc247", "#a3104f", "#6e5359"]
 STACK = [
-    ("AI & AUTOMATION", ["Claude Code", "OpenAI", "Gemini", "Codex", "Cursor", "n8n", "Make", "Zapier", "Replit", "Lovable"]),
+    ("AI & AUTOMATION", ["n8n", "Claude Code", "OpenAI", "Gemini", "Codex", "Cursor", "Make", "Zapier", "Replit", "Lovable"]),
     ("LANGUAGES & WEB", ["Python", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML", "CSS"]),
     ("BACKEND & PIPELINES", ["FastAPI", "REST APIs", "Webhooks", "GitHub Actions", "Docker", "Git / GitHub", "Postman", "Google APIs", "Scrapling", "Tavily"]),
     ("DATA", ["SQL", "NoSQL", "SQLite", "Baserow", "Snowflake", "Databricks", "PySpark", "Airflow", "Supabase", "Airtable", "Power BI", "Tableau"]),
@@ -174,17 +174,19 @@ STACK = [
 
 
 def donut(cx, cy, r=104, sw=34):
+    """Share of listed tools per category (colour matches the square next to each category)."""
     import math
     C = 2 * math.pi * r
+    total = sum(len(it) for _, it in STACK)
     out, off = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RULE}" stroke-width="{sw}"/>', 0.0
-    for name, pct, col in LANGS:
-        seg = C * pct / 100
+    for (name, items), col in zip(STACK, COLORS):
+        seg = C * len(items) / total
         out += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="{sw}" '
-                f'stroke-dasharray="{max(seg-2,0.5):.1f} {C-max(seg-2,0.5):.1f}" stroke-dashoffset="{-off:.1f}" '
+                f'stroke-dasharray="{seg-3:.1f} {C-seg+3:.1f}" stroke-dashoffset="{-off:.1f}" '
                 f'transform="rotate(-90 {cx} {cy})"/>')
         off += seg
-    out += t(cx, cy + 12, f"{LANGS[0][1]:.0f}%", size=40, weight=800, anchor="middle", ls=-1)
-    out += t(cx, cy + 36, "PYTHON", "m", 12, MUTED, 600, "middle", 3)
+    out += t(cx, cy + 12, str(total), size=44, weight=800, anchor="middle", ls=-1)
+    out += t(cx, cy + 36, "TOOLS", "m", 12, MUTED, 600, "middle", 3)
     return out
 
 
@@ -200,24 +202,20 @@ def tools_lines(items, maxw=700, cw=7.9):
 
 def tech():
     rx, y, b = 520, 0, ""
-    for cat, items in STACK:
+    for (cat, items), col in zip(STACK, COLORS):
         b += hr(y, rx, R)
-        b += lab(rx, y + 32, cat, RED)
-        b += f'<rect x="{rx+230}" y="{y+23}" width="{len(items)*36}" height="6" fill="{RED}"/>'
-        b += t(rx + 230 + len(items) * 36 + 12, y + 30, str(len(items)), "m", 13, MUTED, 600)
+        b += f'<rect x="{rx}" y="{y+21}" width="11" height="11" fill="{col}"/>'
+        b += lab(rx + 24, y + 32, cat, RED)
+        b += t(R, y + 32, str(len(items)), "m", 13, MUTED, 600, "end")
         lines = tools_lines(items)
         for i, ln in enumerate(lines):
             sep = f'<tspan fill="{MUTED}">  /  </tspan>'
             tail = f'<tspan fill="{MUTED}"> /</tspan>' if i < len(lines) - 1 else ""
-            b += (f'<text class="s" x="{rx}" y="{y+60+i*22}" font-size="15" font-weight="600" fill="{TXT}">'
+            b += (f'<text class="s" x="{rx}" y="{y+62+i*22}" font-size="15" font-weight="600" fill="{TXT}">'
                   f'{sep.join(esc(v) for v in ln)}{tail}</text>')
         y += 46 + len(lines) * 22 + 6
-    H = max(y, 430)
-    b += lab(L, 32, "CODE ACROSS MY REPOS", RED) + donut(L + 170, 190)
-    for i, (name, pct, col) in enumerate(LANGS):
-        ly = 340 + i * 28
-        b += f'<rect x="{L+40}" y="{ly-11}" width="12" height="12" fill="{col}"/>' + t(L + 64, ly, name, "m", 14, TXT) + t(L + 300, ly, f"{pct:.1f}%", "m", 14, MUTED, anchor="end")
-    b += hr(0, L, 460)
+    H = max(y, 360)
+    b += lab(L, 32, "TOOLS BY CATEGORY", RED) + donut(L + 190, H // 2 + 6) + hr(0, L, 460)
     return svg(H, b + hr(H - 1))
 
 
