@@ -266,7 +266,7 @@ def education():
 
 if __name__ == "__main__":
     files = {"k-hero.svg": hero(), "k-stats-template.svg": stats(), "k-intro.svg": about(), "k-work.svg": work(),
-             "k-tech.svg": tech(), "k-experience.svg": experience(), "k-education.svg": education()}
+             "k-stack.svg": tech(), "k-roles.svg": experience(), "k-education.svg": education()}
     for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
         files["k-sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
     for n, c in files.items():
