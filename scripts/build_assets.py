@@ -162,28 +162,20 @@ def work():
 
 
 # ------------------------------------------------------------------ stack (language donut + tools per category)
-def shares():
-    n = [len(it) for _, it in STACK]
-    raw = [x * 100 / sum(n) for x in n]
-    out = [int(r) for r in raw]
-    for i in sorted(range(len(n)), key=lambda i: raw[i] - out[i], reverse=True)[:100 - sum(out)]:
-        out[i] += 1
-    return out
-
-
-COLORS = [RED, AMBER, HOT, "#ffc247", "#a3104f", "#6e5359"]
+COLORS = [RED, AMBER, HOT, "#ffc247", "#a3104f", "#6e5359", "#ff6f91"]
 STACK = [
     ("AI & AUTOMATION", ["n8n", "Claude Code", "OpenAI", "Gemini", "Codex", "Cursor", "Make", "Zapier", "Replit", "Lovable", "Tavily"]),
     ("LANGUAGES & WEB", ["Python", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML", "CSS"]),
     ("BACKEND & PIPELINES", ["FastAPI", "REST APIs", "Webhooks", "GitHub Actions", "Docker", "Git / GitHub", "Postman", "Google APIs", "Scrapling"]),
     ("DATA", ["SQL", "NoSQL", "SQLite", "Baserow", "Snowflake", "Databricks", "PySpark", "Airflow", "Supabase", "Airtable", "Power BI", "Tableau"]),
     ("CMS & COMMERCE", ["Contentful", "Algolia", "WordPress", "Shopify", "Salesforce", "HubSpot"]),
-    ("DESIGN & MEDIA", ["Figma", "Adobe CC", "Remotion", "ElevenLabs", "Runway"]),
+    ("DESIGN & MEDIA", ["Canva", "Nano Banana", "Google Flow", "OpenAI Image 2.0", "ElevenLabs", "Higgsfield AI", "Adobe Lightroom", "Adobe Photoshop", "Adobe Premiere Pro", "Final Cut Pro", "CapCut"]),
+    ("OPEN SOURCE", ["Remotion", "Wan AI", "Kokoro", "iCrawler", "pypdf", "Blender"]),
 ]
 
 
 def donut(cx, cy, r=104, sw=34):
-    """Share of listed tools per category (colour matches the square next to each category)."""
+    """Pie of tool count per category (colour matches the square next to each category)."""
     import math
     C = 2 * math.pi * r
     total = sum(len(it) for _, it in STACK)
@@ -211,11 +203,11 @@ def tools_lines(items, maxw=700, cw=7.9):
 
 def tech():
     rx, y, b = 520, 0, ""
-    for (cat, items), col, pct in zip(STACK, COLORS, shares()):
+    for (cat, items), col in zip(STACK, COLORS):
         b += hr(y, rx, R)
         b += f'<rect x="{rx}" y="{y+21}" width="11" height="11" fill="{col}"/>'
         b += lab(rx + 24, y + 32, cat, RED)
-        b += t(R, y + 33, f"{pct}%", "m", 15, TXT, 700, "end")
+        b += t(R, y + 33, str(len(items)), "m", 15, TXT, 700, "end")
         lines = tools_lines(items)
         for i, ln in enumerate(lines):
             sep = f'<tspan fill="{MUTED}">  /  </tspan>'
@@ -224,7 +216,7 @@ def tech():
                   f'{sep.join(esc(v) for v in ln)}{tail}</text>')
         y += 46 + len(lines) * 22 + 6
     H = max(y, 360)
-    b += lab(L, 32, "STACK SEGREGATION", RED) + donut(L + 190, H // 2 + 6) + hr(0, L, 460)
+    b += lab(L, 32, "TOOLS BY CATEGORY", RED) + donut(L + 190, H // 2 + 6) + hr(0, L, 460)
     return svg(H, b + hr(H - 1))
 
 
@@ -266,7 +258,7 @@ def education():
 
 if __name__ == "__main__":
     files = {"k-hero.svg": hero(), "k-stats-template.svg": stats(), "k-intro.svg": about(), "k-work.svg": work(),
-             "k-stack.svg": tech(), "k-roles.svg": experience(), "k-education.svg": education()}
+             "k-tools.svg": tech(), "k-roles.svg": experience(), "k-education.svg": education()}
     for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
         files["k-sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
     for n, c in files.items():
