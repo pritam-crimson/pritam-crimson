@@ -1,15 +1,35 @@
-1 em: $\color{#ff2a3d}{\rule{5em}{0.5em}}$
+A: h=0.75em gap 0
 
-2 repeat: $\color{#ff2a3d}{\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}}$
+```math
+\begin{array}{c}
+\color{#ffa43d}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#ff8a3d}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#ff6a3d}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#ff4a3d}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#ff2a4d}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#ff1f5b}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#ee1260}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#cc0b60}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\color{#a30a5a}{\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}\rule{1em}{0.75em}}\\[0pt]
+\end{array}
+```
 
-3 cm: $\color{#ff2a3d}{\rule{2cm}{0.5em}}$
+B: h=0.6em, gap -2pt
 
-4 hspace: $\color{#ff2a3d}{\rule{1pt}{8pt}\hspace{100pt}\rule{1pt}{8pt}}$
+```math
+\begin{array}{c}
+\color{#ffa43d}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#ff8a3d}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#ff6a3d}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#ff4a3d}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#ff2a4d}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#ff1f5b}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#ee1260}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#cc0b60}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\color{#a30a5a}{\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}\rule{1em}{0.6em}}\\[-3pt]
+\end{array}
+```
 
-5 bigsqcup blocks: $\color{#ff2a3d}{\blacksquare\blacksquare\blacksquare\blacksquare\blacksquare}$
+divider:
 
-6 box: $\color{#ff2a3d}{\fbox{\rule{100pt}{6pt}}}$
-
-7 square: $\color{#ff2a3d}{\rule{20pt}{20pt}}$ vs $\color{#ff2a3d}{\rule{60pt}{20pt}}$ vs  $\color{#ff2a3d}{\rule{20pt}{60pt}}$
-
-8 rule in array row: $$\begin{array}{c}\color{#ff2a3d}{\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}}\\[2pt]\color{#ff7a3d}{\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}\rule{1em}{0.5em}}\end{array}$$
+$\color{#ffa43d}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#ff8a3d}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#ff6a3d}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#ff4a3d}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#ff2a4d}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#ff1f5b}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#ee1260}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#cc0b60}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}\color{#a30a5a}{\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}\rule{1em}{0.25em}}$
