@@ -1,5 +1,5 @@
 <img src="assets/k-hero.svg" width="100%" alt="Pritam Laskar, Data Operations Specialist at Crimson Education" />
-<img src="assets/k-stats.svg?v=278-596" width="100%" alt="Years in data and automation ops, contributions this month and in total" />
+<img src="assets/k-stats.svg?v=279-597" width="100%" alt="Years in data and automation ops, contributions this month and in total" />
 
 <img src="assets/k-sec-about.svg" width="100%" alt="About" />
 <img src="assets/k-intro.svg" width="100%" alt="Tech specialist with 3+ years of experience across data operations, AI workflows and automations, and system architecture. Scholarship recipient at the University College Dublin, Ireland. My approach: humans decide, machines do the doing; automate the boring, keep the judgement calls; nothing goes to production without a human saying yes." />
