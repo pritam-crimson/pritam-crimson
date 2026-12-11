@@ -8,7 +8,7 @@
 <img src="assets/k-work.svg" width="100%" alt="Crimson Unified Database, UMatch Database, Summer Program Monitoring, Deadline Monitoring, Test Score Monitoring, Ranking Monitor, US Statistics Monitor" />
 
 <img src="assets/k-sec-tech-stack.svg" width="100%" alt="Tech Stack" />
-<img src="assets/k-toolbox.svg" width="100%" alt="Tech stack, number of tools per category: AI and automation, languages and web (including Next.js), backend and pipelines, data, CMS and commerce, design and media" />
+<img src="assets/k-stackmix.svg" width="100%" alt="Tech stack, number of tools per category: AI and automation, languages and web (including Next.js), backend and pipelines, data, CMS and commerce, design and media" />
 
 <img src="assets/k-sec-experience.svg" width="100%" alt="Experience" />
 <img src="assets/k-roles.svg" width="100%" alt="Experience: Crimson Education, Weekday (YC W21), Tesco Ireland, Centra, United Nations Volunteers" />

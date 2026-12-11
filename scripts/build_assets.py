@@ -170,7 +170,6 @@ STACK = [
     ("DATA", ["SQL", "NoSQL", "SQLite", "Baserow", "Snowflake", "Databricks", "PySpark", "Airflow", "Supabase", "Airtable", "Power BI", "Tableau"]),
     ("CMS & COMMERCE", ["Contentful", "Algolia", "WordPress", "Shopify", "Salesforce", "HubSpot"]),
     ("DESIGN & MEDIA", ["Canva", "Nano Banana", "Google Flow", "OpenAI Image 2.0", "ElevenLabs", "Higgsfield AI", "Adobe Lightroom", "CapCut"]),
-    ("OPEN SOURCE", ["Remotion", "Wan AI", "Kokoro", "iCrawler", "pypdf", "Blender"]),
 ]
 
 
@@ -258,7 +257,7 @@ def education():
 
 if __name__ == "__main__":
     files = {"k-hero.svg": hero(), "k-stats-template.svg": stats(), "k-intro.svg": about(), "k-work.svg": work(),
-             "k-toolbox.svg": tech(), "k-roles.svg": experience(), "k-education.svg": education()}
+             "k-stackmix.svg": tech(), "k-roles.svg": experience(), "k-education.svg": education()}
     for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
         files["k-sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
     for n, c in files.items():
