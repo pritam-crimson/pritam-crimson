@@ -4,9 +4,9 @@ Uses the same number GitHub shows on the profile graph (contributionCalendar).
 Month  = since the 1st of the current month (UTC).
 Total  = since the account was created, summed in 1-year windows because
          GitHub caps a single contribution query at one year.
-Writes assets/k-stats.svg from assets/k-stats-template.svg and bumps the ?v= cache key in README.md.
+Writes assets/stats.json, rebuilds assets/k-page.svg and bumps the ?v= cache key in README.md.
 """
-import json, os, re, urllib.request
+import json, os, re, subprocess, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
 LOGIN = "pritam-crimson"
@@ -40,11 +40,10 @@ while start < now:
     total += commits(start, end)
     start = end
 
-svg = (open("assets/k-stats-template.svg").read()
-       .replace("{{MONTH}}", f"{month:,}").replace("{{TOTAL}}", f"{total:,}"))
-open("assets/k-stats.svg", "w").write(svg)
+json.dump({"month": month, "total": total}, open("assets/stats.json", "w"))
+subprocess.run([sys.executable, "scripts/build_assets.py"], check=True)
 
 readme = open("README.md").read()
-readme = re.sub(r'assets/k-stats[^"?]*\.svg(\?v=[\w-]+)?', f"assets/k-stats.svg?v={month}-{total}", readme)
+readme = re.sub(r'assets/k-page\.svg(\?v=[\w-]+)?', f"assets/k-page.svg?v={month}-{total}", readme)
 open("README.md", "w").write(readme)
 print("month:", month, "total:", total)

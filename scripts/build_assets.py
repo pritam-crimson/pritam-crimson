@@ -3,11 +3,12 @@
 Run from the repo root:  python3 scripts/build_assets.py
 """
 import random
+import re
 import textwrap
 from html import escape as esc
 
 W = 1280
-BG, RULE = "#0a0306", "#2e1219"
+BG, RULE = "#12050a", "#3a1620"
 RED, HOT, AMBER = "#ff2a3d", "#ff1f6d", "#ff8a3d"
 TXT, MUTED = "#f6eced", "#ab8b92"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
@@ -51,10 +52,10 @@ def hero():
         f'<circle cx="{rnd.randint(20, W-20)}" cy="{rnd.randint(70, 250)}" r="{rnd.choice([1, 1, 1.4, 1.8])}" '
         f'fill="#ffd9de" opacity="{rnd.choice([.35, .5, .8])}"/>' for _ in range(46))
     defs = f"""
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="#2c0716"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="#34081a"/></linearGradient>
 <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc247"/><stop offset=".38" stop-color="{AMBER}"/><stop offset=".72" stop-color="{HOT}"/><stop offset="1" stop-color="#a3104f"/></linearGradient>
 <linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="0" y1="168" x2="0" y2="262"><stop offset="0" stop-color="#ffffff"/><stop offset=".46" stop-color="#ffd3d8"/><stop offset=".5" stop-color="#ff5a68"/><stop offset="1" stop-color="#9d0b25"/></linearGradient>
-<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#240612"/><stop offset="1" stop-color="{BG}"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0814"/><stop offset="1" stop-color="{BG}"/></linearGradient>
 <mask id="slits"><rect x="0" y="0" width="{W}" height="{H}" fill="#fff"/>
 <rect x="0" y="268" width="{W}" height="2" fill="#000"/><rect x="0" y="281" width="{W}" height="4" fill="#000"/>
 <rect x="0" y="294" width="{W}" height="6" fill="#000"/><rect x="0" y="305" width="{W}" height="9" fill="#000"/></mask>"""
@@ -89,7 +90,9 @@ def hero():
 
 # ------------------------------------------------------------------ stats (template; numbers filled in by scripts/update_stats.py)
 def stats():
-    tiles = [("3+", "YEARS DATA & AUTOMATION OPS"), ("{{MONTH}}", "CONTRIBUTIONS / MONTH"), ("{{TOTAL}}", "CONTRIBUTIONS / TOTAL")]
+    import json, os
+    d = json.load(open("assets/stats.json")) if os.path.exists("assets/stats.json") else {"month": 0, "total": 0}
+    tiles = [("3+", "YEARS DATA & AUTOMATION OPS"), (f"{d['month']:,}", "CONTRIBUTIONS / MONTH"), (f"{d['total']:,}", "CONTRIBUTIONS / TOTAL")]
     b = hr(0)
     cw = (R - L) / 3
     for i, (v, l) in enumerate(tiles):
@@ -106,7 +109,7 @@ def stats():
 def heading(n, title):
     b = hr(0) + t(L, 56, n, "m", 16, RED, 700, ls=2)
     b += t(L + 48, 60, title.upper(), size=30, weight=800, ls=-0.5, extra='filter="url(#glow)"')
-    return svg(84, b)
+    return svg(72, b)
 
 
 # ------------------------------------------------------------------ about
@@ -167,8 +170,8 @@ STACK = [
     ("AI & AUTOMATION", ["n8n", "Claude Code", "OpenAI", "Gemini", "Codex", "Cursor", "Make", "Zapier", "Replit", "Lovable", "Tavily"]),
     ("LANGUAGES & WEB", ["Python", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML", "CSS"]),
     ("BACKEND & PIPELINES", ["FastAPI", "REST APIs", "Webhooks", "GitHub Actions", "Docker", "Git / GitHub", "Postman", "Google APIs", "Scrapling"]),
-    ("DATA", ["SQL", "NoSQL", "SQLite", "Baserow", "Snowflake", "Databricks", "PySpark", "Airflow", "Supabase", "Airtable", "Power BI", "Tableau"]),
-    ("CMS & COMMERCE", ["Contentful", "Algolia", "WordPress", "Shopify", "Salesforce", "HubSpot"]),
+    ("DATA", ["SQL", "NoSQL", "SQLite", "Baserow", "Snowflake", "Databricks", "PySpark", "Airflow", "Supabase", "Airtable", "Power BI", "Tableau", "Algolia"]),
+    ("CMS & COMMERCE", ["Contentful", "WordPress", "Shopify", "Salesforce", "HubSpot"]),
     ("DESIGN & MEDIA", ["Canva", "Nano Banana", "Google Flow", "OpenAI Image 2.0", "ElevenLabs", "Higgsfield AI", "Adobe Lightroom", "CapCut"]),
 ]
 
@@ -255,10 +258,20 @@ def education():
     return svg(160, b + hr(159))
 
 
+def stack_page(parts):
+    """Stack section SVGs into one continuous page image (no gaps between sections)."""
+    y, body = 0, ""
+    for part in parts:
+        h = int(re.search(r'height="(\d+)"', part).group(1))
+        inner = part[part.index(">") + 1: part.rindex("</svg>")]
+        body += f'<svg x="0" y="{y}" width="{W}" height="{h}" viewBox="0 0 {W} {h}">{inner}</svg>'
+        y += h
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{y}" viewBox="0 0 {W} {y}">'
+            f'<rect width="{W}" height="{y}" fill="{BG}"/>{body}</svg>')
+
+
 if __name__ == "__main__":
-    files = {"k-hero.svg": hero(), "k-stats-template.svg": stats(), "k-intro.svg": about(), "k-work.svg": work(),
-             "k-stackmix.svg": tech(), "k-roles.svg": experience(), "k-education.svg": education()}
-    for i, tt in enumerate(["About", "Here at Crimson", "Tech Stack", "Experience", "Education"], 1):
-        files["k-sec-" + tt.lower().replace(" ", "-") + ".svg"] = heading(f"0{i}", tt)
-    for n, c in files.items():
-        open(f"assets/{n}", "w").write(c)
+    parts = [hero(), stats(), heading("01", "About"), about(), heading("02", "Here at Crimson"), work(),
+             heading("03", "Tech Stack"), tech(), heading("04", "Experience"), experience(),
+             heading("05", "Education"), education()]
+    open("assets/k-page.svg", "w").write(stack_page(parts))
