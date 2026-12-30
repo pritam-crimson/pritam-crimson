@@ -223,6 +223,11 @@ def tech():
 
 
 # ------------------------------------------------------------------ experience
+EDU = [("MASTER'S", "Information Systems", "University College Dublin, Ireland", "2024"),
+       ("PG CERTIFICATE", "Data Analytics", "AIMA, India", "2023"),
+       ("BACHELOR'S", "Business", "Manipal University Jaipur, India", "2022")]
+
+
 def education():
     b = hr(0)
     for i, (k, deg, sc, yr) in enumerate(EDU):
