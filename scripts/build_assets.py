@@ -223,30 +223,6 @@ def tech():
 
 
 # ------------------------------------------------------------------ experience
-EXP = [
-    ("JUL 2026 - NOW", "Data Operations Specialist", "Crimson Education, Remote Shanghai"),
-    ("JAN 2025 - JUN 2026", "Founder's Office", "Weekday (YC W21), Remote Bengaluru"),
-    ("DEC 2023 - DEC 2024", "MIS Analyst", "Tesco Ireland, Dublin"),
-    ("SEP 2023 - NOV 2023", "Reporting Analyst", "Centra, Dublin"),
-    ("JUN 2020 - FEB 2021", "Project Support - Data & Digital Strategy", "United Nations Volunteers, Remote Yaounde"),
-]
-
-
-def experience():
-    b, y = "", 0
-    for i, (d, role, org) in enumerate(EXP):
-        b += hr(y) + t(L, y + 40, d, "m", 13, RED if i == 0 else MUTED, 600, ls=1)
-        b += t(300, y + 40, role, size=20, weight=700) + t(R, y + 40, org, "m", 13, MUTED, anchor="end")
-        y += 62
-    return svg(y, b + hr(y - 1))
-
-
-# ------------------------------------------------------------------ education
-EDU = [("MASTER'S", "Information Systems", "University College Dublin, Ireland", "2024"),
-       ("PG CERTIFICATE", "Data Analytics", "AIMA, India", "2023"),
-       ("BACHELOR'S", "Business", "Manipal University Jaipur, India", "2022")]
-
-
 def education():
     b = hr(0)
     for i, (k, deg, sc, yr) in enumerate(EDU):
@@ -272,6 +248,6 @@ def stack_page(parts):
 
 if __name__ == "__main__":
     parts = [hero(), stats(), heading("01", "About"), about(), heading("02", "Here at Crimson"), work(),
-             heading("03", "Tech Stack"), tech(), heading("04", "Experience"), experience(),
-             heading("05", "Education"), education()]
+             heading("03", "Tech Stack"), tech(),
+             heading("04", "Education"), education()]
     open("assets/k-page.svg", "w").write(stack_page(parts))
